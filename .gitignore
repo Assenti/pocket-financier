@@ -1,0 +1,6 @@
+# Dev only: not served by the site.
+.DS_Store
+# Bakes the hero phone; run locally (tools/render-hero.sh).
+tools/
+# The hero's source screenshot, baked into hero.png by the tool above.
+assets/img/shots/*/03-analytics.jpg

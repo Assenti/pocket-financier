@@ -1,0 +1,79 @@
+/* Shared by every page: the app's fonts and colours, the header, the footer. */
+@font-face{font-family:Raleway;font-weight:400;font-display:swap;src:url(fonts/Raleway-Regular.ttf)}
+@font-face{font-family:Raleway;font-weight:500;font-display:swap;src:url(fonts/Raleway-Medium.ttf)}
+@font-face{font-family:Raleway;font-weight:600;font-display:swap;src:url(fonts/Raleway-SemiBold.ttf)}
+@font-face{font-family:Raleway;font-weight:700;font-display:swap;src:url(fonts/Raleway-Bold.ttf)}
+@font-face{font-family:Raleway;font-weight:800;font-display:swap;src:url(fonts/Raleway-ExtraBold.ttf)}
+@font-face{font-family:Montserrat;font-weight:600;font-display:swap;src:url(fonts/Montserrat-SemiBold.ttf)}
+@font-face{font-family:Montserrat;font-weight:700;font-display:swap;src:url(fonts/Montserrat-Bold.ttf)}
+
+/* The app's colours: the page's cool grey under white cards, iOS blue. */
+:root{
+  --ground:#F7F8FC;--card:#FFFFFF;--fg:#1B1B1F;--muted:#5D5F6B;--line:#E6E8EE;
+  --blue:#007AFF;--blue-wash:rgba(0,122,255,.10);--green:#1E7E34;
+  --violet:#5A48E0;--teal:#0F9483;--orange:#E8710A;--pink:#D61F45;--purple:#AF52DE;
+  --shadow:0 1px 2px rgba(16,24,40,.04),0 6px 20px rgba(16,24,40,.05);
+}
+/* Dark: the system's unless a theme is picked in the header. */
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){
+  --ground:#121316;--card:#1C1D21;--fg:#E6E6EA;--muted:#A3A4AE;--line:#2C2D33;
+  --blue:#2F8CFF;--blue-wash:rgba(47,140,255,.16);--green:#6DD58C;
+  --violet:#8A7CFF;--teal:#3CC7B4;--orange:#FFB74D;--pink:#FF6B88;--purple:#C98AF0;
+  --shadow:none;
+}}
+:root[data-theme=dark]{
+  --ground:#121316;--card:#1C1D21;--fg:#E6E6EA;--muted:#A3A4AE;--line:#2C2D33;
+  --blue:#2F8CFF;--blue-wash:rgba(47,140,255,.16);--green:#6DD58C;
+  --violet:#8A7CFF;--teal:#3CC7B4;--orange:#FFB74D;--pink:#FF6B88;--purple:#C98AF0;
+  --shadow:none;
+}
+:root{color-scheme:light dark}:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--ground);color:var(--fg);font:400 17px/1.55 Raleway,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+img{display:block;max-width:100%}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+/* One language at a time: ru without JS, the reader's own with it. */
+[data-l]{display:none}
+html[data-lang=ru] [data-l=ru],html[data-lang=kk] [data-l=kk],html[data-lang=en] [data-l=en]{display:revert}
+
+/* Header */
+header.top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--ground) 80%,transparent);backdrop-filter:saturate(1.6) blur(14px);-webkit-backdrop-filter:saturate(1.6) blur(14px);border-bottom:1px solid transparent}
+header.top.scrolled{border-bottom-color:var(--line)}
+.bar{display:flex;align-items:center;gap:16px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--fg);font-weight:700;font-size:18px}
+.brand:hover{text-decoration:none}
+.brand img{width:34px;height:34px}
+.langs{margin-left:auto;display:flex;gap:4px;background:var(--card);border-radius:999px;padding:4px;box-shadow:var(--shadow)}
+.langs button{border:0;background:none;color:var(--muted);font:600 13px Raleway,sans-serif;padding:6px 11px;border-radius:999px;cursor:pointer}
+.langs button[aria-pressed=true]{background:var(--blue);color:#fff}
+.theme{border:0;width:38px;height:38px;border-radius:50%;background:var(--card);color:var(--blue);box-shadow:var(--shadow);display:grid;place-items:center;cursor:pointer;flex:none}
+.theme svg{width:19px;height:19px}
+.theme .moon{display:none}
+:root[data-dark] .theme .sun{display:none}
+:root[data-dark] .theme .moon{display:block}
+
+/* Buttons */
+.store{display:inline-flex;align-items:center;gap:10px;background:#0B0B0D;color:#fff;border-radius:14px;padding:10px 20px 10px 16px;font-weight:600;line-height:1.15;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.store:hover{text-decoration:none;transform:translateY(-1px)}
+.store svg{width:26px;height:26px;flex:none}
+.store small{display:block;font-size:11px;font-weight:500;opacity:.8}
+.store b{display:block;font-size:19px;font-weight:700}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .store{background:#fff;color:#0B0B0D}}
+:root[data-theme=dark] .store{background:#fff;color:#0B0B0D}
+.store.sm{padding:7px 14px 7px 11px;border-radius:11px;box-shadow:none}
+.store.sm svg{width:18px;height:18px}
+.store.sm b{font-size:14px}
+
+
+footer{padding:36px 0 48px;color:var(--muted);font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center}
+footer .links{display:flex;gap:20px;flex-wrap:wrap;margin-left:auto}
+footer a{color:var(--muted)}
+.card{background:var(--card);border-radius:24px;box-shadow:var(--shadow)}
+.pill{display:inline-block;background:var(--blue-wash);color:var(--blue);font-weight:600;font-size:14px;padding:7px 14px;border-radius:999px}
+@media (max-width:520px){.bar .store.sm{display:none}.brand span{display:none}}
